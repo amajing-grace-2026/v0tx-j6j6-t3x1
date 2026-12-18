@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tes Kepribadian MBTI</title>
+<meta name="description" content="Tes 24 soal untuk mengetahui tipe kepribadian MBTI kamu, lengkap dengan penjelasan untuk setiap jawaban.">
+<meta name="theme-color" content="#7c3aed">
+<style>
+  :root { --txt:#1f2937; --mut:#6b7280; --garis:#e5e7eb; --ungu:#7c3aed; --oranye:#f97316; --bg:#ffffff; --kartu:#f9fafb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--txt); background:var(--bg); line-height:1.6; }
+  header, main, footer { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+  header { padding-top: 24px; }
+  h1 { font-size: 24px; margin: 8px 0 4px; font-weight: 600; }
+  h2 { font-size: 18px; margin: 20px 0 8px; font-weight: 600; }
+  p { margin: 8px 0; }
+  .mut { color: var(--mut); font-size: 14px; }
+  .kartu { background: var(--kartu); border: 1px solid var(--garis); border-radius: 12px; padding: 16px; margin: 12px 0; }
+  .btn { display:inline-block; border:1px solid var(--garis); background:#fff; color:var(--txt); border-radius:10px; padding:10px 16px; font-size:15px; cursor:pointer; text-decoration:none; font-family:inherit; }
+  .btn.utama { background: var(--ungu); border-color: var(--ungu); color:#fff; font-weight:600; }
+  .btn:disabled { opacity:.5; cursor:default; }
+  .btn.wa { background:#25d366; border-color:#25d366; color:#fff; font-weight:600; }
+  .masukan { border:1px solid var(--garis); border-radius:10px; padding:9px 12px; font-size:15px; font-family:inherit; width:100%; max-width:220px; }
+  .opsi { display:grid; gap:8px; margin-top:12px; }
+  .opsi button { text-align:left; border:1px solid var(--garis); background:#fff; border-radius:10px; padding:12px 14px; font-size:15px; cursor:pointer; font-family:inherit; color:var(--txt); }
+  .opsi button:hover { border-color: var(--ungu); }
+  .opsi button.pilih { border:2px solid var(--ungu); background:#f5f3ff; }
+  .progres { height: 8px; background: var(--garis); border-radius: 999px; overflow: hidden; margin: 12px 0; }
+  .progres i { display:block; height:100%; background: var(--ungu); width:0; transition: width .2s; }
+  .bar { height: 8px; background: var(--garis); border-radius: 999px; overflow: hidden; margin-top: 4px; }
+  .bar i { display:block; height:100%; background: var(--ungu); }
+  .baris { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  .nav { display:flex; justify-content:space-between; gap:8px; margin-top:16px; flex-wrap:wrap; }
+  .sembunyi { display:none !important; }
+  .dimensi { padding: 10px 0; border-bottom: 1px solid var(--garis); }
+  .dimensi:last-child { border-bottom:0; }
+  .dimensi .judul { display:flex; justify-content:space-between; gap:12px; }
+  .dimensi b { font-weight:600; }
+  .tips { margin: 6px 0 0 18px; padding:0; }
+  .tips li { margin: 4px 0; }
+  .grup { font-size:14px; font-weight:600; color:var(--ungu); margin:14px 0 4px; }
+  .analisa { padding: 12px 0; border-bottom: 1px solid var(--garis); }
+  .analisa:last-child { border-bottom: 0; }
+  .lencana { display:inline-block; font-size:12px; border-radius:999px; padding:2px 10px; margin-left:6px; vertical-align:middle; background:#ede9fe; color:#5b21b6; }
+  .pilihan { font-size:14px; color:var(--txt); margin:4px 0; }
+  .catatan { font-size:14px; color:var(--txt); background:#fff; border-left:3px solid var(--ungu); padding:8px 12px; margin:6px 0 0; border-radius:0 8px 8px 0; }
+  .tipe { font-size:56px; font-weight:800; letter-spacing:.08em; line-height:1.1; color:var(--ungu); }
+  .carousel { }
+  .track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; border-radius:12px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .track::-webkit-scrollbar { display:none; }
+  .slide { flex:0 0 100%; scroll-snap-align:start; display:block; }
+  .slide img { width:100%; height:auto; display:block; border-radius:12px; }
+  .dots { display:flex; justify-content:center; gap:8px; margin-top:10px; }
+  .dots button { width:10px; height:10px; border-radius:50%; border:0; padding:0; background:#cbd5e1; cursor:pointer; }
+  .dots button.on { background:var(--ungu); }
+  .share { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:12px; }
+  footer { border-top: 1px solid var(--garis); margin-top: 32px; padding-top: 16px; padding-bottom: 32px; font-size: 14px; color: var(--mut); }
+  footer a { color: var(--ungu); }
+  #toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--txt); color:#fff; padding: 10px 14px; border-radius: 10px; font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Tes Kepribadian MBTI</h1>
+  <p class="mut">24 soal, 4 dimensi. Jawab sesuai kebiasaanmu yang sebenarnya, bukan yang ingin kamu lakukan.</p>
+</header>
+
+<main>
+  <!-- layar awal -->
+  <section id="mulai" class="kartu">
+    <p>Tes ini menentukan kombinasi 4 huruf dari MBTI, misalnya INFP atau ESTJ. Setiap huruf menggambarkan satu kecenderungan: energi, cara melihat informasi, cara memutuskan, dan gaya hidup.</p>
+    <p class="mut">Di akhir, kamu akan melihat penjelasan untuk setiap jawaban. Hasil hanya disimpan di perangkat ini. Tidak ada data yang dikirim ke server.</p>
+    <p class="mut">Catatan: MBTI adalah alat refleksi diri, bukan diagnosis psikologis. Gunakan hasilnya untuk mengenal diri sendiri.</p>
+    <div class="nav">
+      <button class="btn utama" id="btnMulai">Mulai tes</button>
+    </div>
+    <div class="nav" style="margin-top:8px">
+      <input class="masukan" id="kodeCepat" type="text" autocomplete="off" placeholder="Kode lewati ke hasil">
+      <button class="btn" id="btnKode">Buka hasil</button>
+    </div>
+  </section>
+  <div class="kartu" style="padding:10px"><div class="carousel" id="kar1"></div><p class="mut" style="text-align:center;margin:6px 0 0;font-size:13px">Promosi · Amajing Labs</p></div>
+
+  <!-- layar soal -->
+  <section id="soal" class="sembunyi">
+    <div class="baris"><span class="mut" id="infoSoal"></span><span class="mut" id="infoDimensi"></span></div>
+    <div class="progres"><i id="isiProgres"></i></div>
+    <div class="kartu">
+      <p id="teksSoal" style="font-size:17px;font-weight:600;margin:0"></p>
+      <div class="opsi" id="opsi"></div>
+    </div>
+    <div class="nav">
+      <button class="btn" id="btnPrev">← Sebelumnya</button>
+      <button class="btn utama" id="btnNext" disabled>Berikutnya →</button>
+    </div>
+  </section>
+
+  <!-- layar hasil -->
+  <section id="hasil" class="sembunyi">
+    <div class="kartu" style="text-align:center">
+      <div class="mut">Tipe kepribadian kamu</div>
+      <div class="tipe" id="tipeKode">----</div>
+      <div style="font-weight:600;font-size:18px" id="tipeJuluk"></div>
+      <p id="tipeRingkas" style="margin:8px 0 0"></p>
+    </div>
+
+    <h2>Kecenderungan per dimensi</h2>
+    <div class="kartu" id="daftarDimensi"></div>
+
+    <h2>Kekuatanmu</h2>
+    <div class="kartu" id="kuat"></div>
+
+    <h2>Tips untukmu</h2>
+    <div class="kartu" id="tips"></div>
+
+    <h2>Penjelasan per pertanyaan</h2>
+    <p class="mut">Setiap jawaban punya penjelasan singkat. Tidak ada jawaban yang salah. Jawaban menunjukkan kecenderungan, bukan penilaian.</p>
+    <div class="kartu" id="analisa"></div>
+
+    <div class="kartu" style="text-align:center">
+      <b>Ajak teman mencoba tes ini</b>
+      <div class="share">
+        <button class="btn utama" id="btnShare">📤 Bagikan</button>
+        <a class="btn wa" id="btnWa" target="_blank" rel="noopener" href="#">WhatsApp</a>
+        <button class="btn" id="btnSalinLink">Salin link</button>
+      </div>
+    </div>
+
+    <div class="kartu" style="padding:10px"><div class="carousel" id="kar2"></div><p class="mut" style="text-align:center;margin:6px 0 0;font-size:13px">Promosi · Amajing Labs</p></div>
+
+    <div class="nav">
+      <button class="btn" id="btnUlang">Ulangi tes</button>
+      <button class="btn" id="btnSalin">Salin hasil</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Dibuat oleh <b>Amajing Labs</b>.</p>
+  <p>
+    <a href="https://forms.gle/fZAtNMCwKqhQhgpKA" target="_blank" rel="noopener">💬 Kirim masukan</a> ·
+    <a href="https://saweria.co/amajinglabs" target="_blank" rel="noopener">☕ Traktir kopi</a>
+  </p>
+  <p>MBTI adalah alat refleksi diri, bukan diagnosis psikologis atau penilaian kemampuan.</p>
+</footer>
+<div id="toast" class="sembunyi"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---------- data ----------
+  // 4 dimensi MBTI. Setiap dimensi punya 6 soal (24 soal total, urut per dimensi).
+  var DIM = [
+    { nama: 'Sumber energi', kiri: 'E', kanan: 'I', labelKiri: 'Ekstrovert', labelKanan: 'Introvert',
+      kiriArti: 'mendapat energi dari orang dan kegiatan di luar', kananArti: 'mendapat energi dari waktu tenang dan refleksi' },
+    { nama: 'Cara melihat informasi', kiri: 'S', kanan: 'N', labelKiri: 'Sensing', labelKanan: 'Intuisi',
+      kiriArti: 'fokus pada fakta, detail, dan pengalaman nyata', kananArti: 'fokus pada pola, makna, dan kemungkinan' },
+    { nama: 'Cara memutuskan', kiri: 'T', kanan: 'F', labelKiri: 'Thinking', labelKanan: 'Feeling',
+      kiriArti: 'memutuskan dengan logika dan objektivitas', kananArti: 'memutuskan dengan mempertimbangkan perasaan dan nilai' },
+    { nama: 'Gaya hidup', kiri: 'J', kanan: 'P', labelKiri: 'Judging', labelKanan: 'Perceiving',
+      kiriArti: 'suka rencana, jadwal, dan kepastian', kananArti: 'suka fleksibel, spontan, dan membuka pilihan' }
+  ];
+
+  // Soal: [teks, [[opsi, nilai, catatan] x4]]. Nilai positif = kutub kiri, negatif = kutub kanan.
+  var SOAL = [
+    // ---- Dimensi 1: E / I ----
+    ['Di acara kumpul keluarga yang ramai, kamu biasanya?', [
+      ['Ngobrol dengan banyak orang, bahkan yang baru kamu kenal.', 2, 'Kamu merasa hidup saat banyak orang di sekitar. Ini mengarah ke E (Ekstrovert): energimu datang dari interaksi.'],
+      ['Ngobrol dengan beberapa orang yang sudah akrab, lalu ikut meramaikan.', 1, 'Kamu nyaman di keramaian, tapi lebih suka lingkaran yang sudah kamu kenal. Ini sedikit mengarah ke E.'],
+      ['Duduk di satu sudut dan mengobrol mendalam dengan satu-dua orang.', -1, 'Kamu lebih menikmati percakapan yang dalam daripada keramaian. Ini sedikit mengarah ke I (Introvert).'],
+      ['Mencari tempat tenang, menyapa seperlunya, lalu pamit lebih awal.', -2, 'Keramaian terasa melelahkan. Kamu perlu waktu sendiri untuk mengisi ulang energi. Ini mengarah ke I.']]],
+    ['Setelah seharian beraktivitas, cara kamu melepas lelah?', [
+      ['Bertemu teman atau ikut kegiatan di luar rumah.', 2, 'Kamu merasa segar lagi setelah bertemu orang. Ini mengarah ke E.'],
+      ['Ngobrol atau main game bersama teman lewat telepon.', 1, 'Kamu tetap butuh kebersamaan, tapi dalam bentuk yang lebih santai. Ini sedikit mengarah ke E.'],
+      ['Membaca atau menonton sendirian di kamar.', -1, 'Waktu sendiri membuatmu pulih. Ini sedikit mengarah ke I.'],
+      ['Sendiri tanpa gangguan, tidak ingin bicara dengan siapa pun.', -2, 'Kamu sangat membutuhkan keheningan untuk pulih. Ini mengarah ke I.']]],
+    ['Saat harus presentasi atau berbicara di depan banyak orang, kamu?', [
+      ['Senang dan merasa lebih percaya diri.', 2, 'Berbicara di depan orang membuatmu bersemangat. Ini mengarah ke E.'],
+      ['Sedikit gugup, tapi menikmatinya setelah mulai.', 1, 'Kamu bisa tampil baik meski awalnya deg-degan. Ini sedikit mengarah ke E.'],
+      ['Lebih suka menyiapkan tulisan dan menyampaikan seperlunya.', -1, 'Kamu lebih kuat saat menyampaikan lewat persiapan yang matang. Ini sedikit mengarah ke I.'],
+      ['Sangat tidak nyaman, lebih suka orang lain yang tampil.', -2, 'Tampil di depan banyak orang menguras energimu. Ini mengarah ke I.']]],
+    ['Saat punya ide baru, apa yang biasanya kamu lakukan?', [
+      ['Langsung membicarakannya agar orang lain ikut mengembangkan.', 2, 'Kamu berpikir sambil bicara, dan dukungan orang lain menambah semangat. Ini mengarah ke E.'],
+      ['Cerita ke satu-dua orang dekat, lalu mulai mencobanya.', 1, 'Kamu terbuka, tapi memilih lingkaran kecil dulu. Ini sedikit mengarah ke E.'],
+      ['Memikirkannya sendiri dulu, baru bicara setelah yakin.', -1, 'Kamu ingin ide matang sebelum dibagikan. Ini sedikit mengarah ke I.'],
+      ['Menyimpannya sendiri dan mengembangkannya tanpa banyak cerita.', -2, 'Kamu memproses ide di dalam kepala sampai jelas. Ini mengarah ke I.']]],
+    ['Di grup chat yang ramai, kamu biasanya?', [
+      ['Aktif membalas dan sering memulai topik.', 2, 'Kamu suka menghidupkan percakapan. Ini mengarah ke E.'],
+      ['Ikut membalas kalau topiknya menarik.', 1, 'Kamu terlibat saat ada yang menarik minatmu. Ini sedikit mengarah ke E.'],
+      ['Membaca dulu, lalu membalas seperlunya.', -1, 'Kamu mengikuti obrolan, tapi tidak selalu ikut bicara. Ini sedikit mengarah ke I.'],
+      ['Jarang membalas, biasanya hanya membaca.', -2, 'Chat yang ramai terasa membebani. Ini mengarah ke I.']]],
+    ['Saat bertemu orang baru, kamu?', [
+      ['Mudah mengobrol dan cepat akrab.', 2, 'Kamu membuka percakapan dengan mudah. Ini mengarah ke E.'],
+      ['Butuh sebentar, lalu ikut ngobrol dengan santai.', 1, 'Kamu perlu waktu adaptasi, tapi akhirnya terbuka. Ini sedikit mengarah ke E.'],
+      ['Menunggu orang lain memulai percakapan.', -1, 'Kamu lebih suka mendengar dulu sebelum bicara. Ini sedikit mengarah ke I.'],
+      ['Lebih suka mengamati dan hanya bicara sedikit.', -2, 'Kamu butuh waktu yang cukup lama untuk merasa nyaman. Ini mengarah ke I.']]],
+
+    // ---- Dimensi 2: S / N ----
+    ['Saat belajar hal baru, kamu lebih suka?', [
+      ['Contoh nyata dan langkah yang jelas.', 2, 'Kamu paham lebih cepat lewat hal yang bisa dicoba. Ini mengarah ke S (Sensing): fokus pada fakta dan kenyataan.'],
+      ['Contoh nyata dulu, lalu mencari polanya.', 1, 'Kamu mulai dari kenyataan, lalu menarik kesimpulan. Ini sedikit mengarah ke S.'],
+      ['Gambaran besar dulu, detail menyusul.', -1, 'Kamu ingin tahu tujuan akhirnya dulu. Ini sedikit mengarah ke N (Intuisi): fokus pada pola dan kemungkinan.'],
+      ['Teori yang menghubungkan banyak hal.', -2, 'Kamu tertarik pada konsep dan hubungan antar ide. Ini mengarah ke N.']]],
+    ['Saat menceritakan suatu kejadian, kamu cenderung?', [
+      ['Menjelaskan urutan dan detail yang terjadi.', 2, 'Kamu mengingat apa yang benar-benar terjadi. Ini mengarah ke S.'],
+      ['Menjelaskan kejadian utama dengan beberapa detail.', 1, 'Kamu fokus pada inti kejadian. Ini sedikit mengarah ke S.'],
+      ['Menceritakan makna atau kesan di baliknya.', -1, 'Kamu tertarik pada arti sebuah kejadian. Ini sedikit mengarah ke N.'],
+      ['Menghubungkannya dengan hal lain yang lebih besar.', -2, 'Kamu cepat melihat pola dan gambaran besar. Ini mengarah ke N.']]],
+    ['Kamu lebih percaya pada?', [
+      ['Pengalaman dan fakta yang bisa dibuktikan.', 2, 'Bukti nyata membuatmu yakin. Ini mengarah ke S.'],
+      ['Pengalaman, sambil juga mempertimbangkan intuisi.', 1, 'Kamu menimbang fakta dan firasat. Ini sedikit mengarah ke S.'],
+      ['Intuisi, meski belum semua bukti terlihat.', -1, 'Kamu mempercayai firasat yang masuk akal. Ini sedikit mengarah ke N.'],
+      ['Firasat tentang apa yang mungkin terjadi nanti.', -2, 'Kamu banyak memikirkan masa depan dan kemungkinan. Ini mengarah ke N.']]],
+    ['Saat merancang sesuatu, kamu?', [
+      ['Mengikuti cara yang sudah terbukti berhasil.', 2, 'Kamu memilih jalan yang sudah teruji. Ini mengarah ke S.'],
+      ['Memakai cara yang ada, dengan sedikit penyesuaian.', 1, 'Kamu terbuka pada perubahan kecil. Ini sedikit mengarah ke S.'],
+      ['Mencoba pendekatan baru yang belum banyak dipakai.', -1, 'Kamu tertarik mencoba hal yang berbeda. Ini sedikit mengarah ke N.'],
+      ['Mencari ide yang belum pernah dipikirkan orang lain.', -2, 'Kamu suka berpikir di luar kebiasaan. Ini mengarah ke N.']]],
+    ['Saat membaca panduan atau instruksi, kamu?', [
+      ['Membacanya langkah demi langkah dengan teliti.', 2, 'Kamu suka hal yang konkret dan berurutan. Ini mengarah ke S.'],
+      ['Membaca bagian pentingnya, lalu langsung mencoba.', 1, 'Kamu praktis, tapi tetap memperhatikan detail penting. Ini sedikit mengarah ke S.'],
+      ['Membaca sekilas untuk menangkap idenya.', -1, 'Kamu cepat menangkap gambaran umum. Ini sedikit mengarah ke N.'],
+      ['Membaca sekilas, lalu menebak maksud di baliknya.', -2, 'Kamu suka menafsirkan makna di balik kata-kata. Ini mengarah ke N.']]],
+    ['Pekerjaan seperti apa yang kamu sukai?', [
+      ['Tugas yang jelas, dan hasilnya bisa langsung dilihat.', 2, 'Kamu merasa tenang saat melihat hasil kerja yang nyata. Ini mengarah ke S.'],
+      ['Tugas yang jelas, dengan sedikit ruang untuk kreasi.', 1, 'Kamu suka aturan, tapi tetap ingin berkreasi. Ini sedikit mengarah ke S.'],
+      ['Banyak ide, dan tugasnya bisa berkembang.', -1, 'Kamu menikmati pekerjaan yang terbuka. Ini sedikit mengarah ke N.'],
+      ['Bebas bereksperimen dengan konsep besar.', -2, 'Kamu tertarik pada visi dan kemungkinan baru. Ini mengarah ke N.']]],
+
+    // ---- Dimensi 3: T / F ----
+    ['Saat teman melakukan kesalahan, reaksimu?', [
+      ['Menjelaskan apa yang salah dan cara memperbaikinya.', 2, 'Kamu fokus pada solusi dan kebenaran. Ini mengarah ke T (Thinking): logika dan objektivitas.'],
+      ['Menjelaskan kesalahannya, sambil bertanya bagaimana perasaannya.', 1, 'Kamu tegas, tapi tetap memperhatikan perasaan. Ini sedikit mengarah ke T.'],
+      ['Menenangkannya dulu, baru membahas perbaikannya.', -1, 'Kamu mendahulukan kondisi hati orang lain. Ini sedikit mengarah ke F (Feeling): perasaan dan nilai.'],
+      ['Menguatkannya dulu, perbaikan dibahas nanti.', -2, 'Hubungan dan perasaan orang lain lebih penting bagimu saat itu. Ini mengarah ke F.']]],
+    ['Saat harus memilih di antara dua pilihan, apa yang kamu pikirkan pertama?', [
+      ['Mana yang paling logis dan efisien.', 2, 'Kamu menimbang dengan logika. Ini mengarah ke T.'],
+      ['Mana yang masuk akal dengan mempertimbangkan orang lain.', 1, 'Logika tetap penting, tapi orang lain juga ikut kamu pikirkan. Ini sedikit mengarah ke T.'],
+      ['Bagaimana perasaan orang-orang yang terlibat.', -1, 'Kamu peka pada dampak keputusan untuk orang lain. Ini sedikit mengarah ke F.'],
+      ['Nilai dan keyakinan yang paling penting bagiku.', -2, 'Prinsip hidupmu menjadi kompas utama. Ini mengarah ke F.']]],
+    ['Saat menerima kritik, kamu?', [
+      ['Mengambil poin pentingnya, walau cara penyampaiannya kurang enak.', 2, 'Kamu fokus pada isi, bukan cara bicara. Ini mengarah ke T.'],
+      ['Menilai isi kritiknya dulu, baru melihat cara penyampaiannya.', 1, 'Isi lebih penting bagimu, tapi cara bicara tetap kamu perhatikan. Ini sedikit mengarah ke T.'],
+      ['Sedikit tersinggung, tapi tetap menerimanya.', -1, 'Kritik terasa cukup personal bagimu. Ini sedikit mengarah ke F.'],
+      ['Perlu waktu untuk menerima, karena terasa sangat personal.', -2, 'Kamu sensitif terhadap perasaan saat dikritik. Ini mengarah ke F.']]],
+    ['Dalam kelompok, peran yang sering kamu ambil?', [
+      ['Pengambil keputusan yang tegas dan objektif.', 2, 'Kamu mengutamakan ketepatan keputusan. Ini mengarah ke T.'],
+      ['Pemberi analisis yang lalu mengajak diskusi.', 1, 'Kamu membawa data dan logika, tapi tetap terbuka. Ini sedikit mengarah ke T.'],
+      ['Penjaga suasana agar semua merasa dilibatkan.', -1, 'Kamu peduli pada kekompakan kelompok. Ini sedikit mengarah ke F.'],
+      ['Pendengar yang memastikan tidak ada yang tersisih.', -2, 'Kamu peka pada perasaan setiap anggota. Ini mengarah ke F.']]],
+    ['Menurutmu, keadilan paling baik ditentukan oleh?', [
+      ['Aturan yang sama untuk semua orang.', 2, 'Kamu percaya pada kejelasan aturan. Ini mengarah ke T.'],
+      ['Aturan, tapi dengan melihat konteks tiap kasus.', 1, 'Aturan penting, tapi keadaan juga kamu pertimbangkan. Ini sedikit mengarah ke T.'],
+      ['Keadaan dan kebutuhan masing-masing orang.', -1, 'Kamu melihat manusia di balik setiap kasus. Ini sedikit mengarah ke F.'],
+      ['Kepedulian dan kebaikan bersama.', -2, 'Nilai kebersamaan sangat kamu junjung. Ini mengarah ke F.']]],
+    ['Saat memberi pujian, kamu cenderung?', [
+      ['Menyebut hasil dan kualitas kerja yang spesifik.', 2, 'Pujianmu berbasis fakta. Ini mengarah ke T.'],
+      ['Menyebut hasil dan usaha di baliknya.', 1, 'Kamu menghargai hasil sekaligus proses. Ini sedikit mengarah ke T.'],
+      ['Menyebut usaha dan perasaan yang terlihat.', -1, 'Kamu menghargai kerja keras orang lain. Ini sedikit mengarah ke F.'],
+      ['Pujian hangat yang membuat orang merasa dihargai.', -2, 'Kamu fokus pada perasaan orang yang menerima. Ini mengarah ke F.']]],
+
+    // ---- Dimensi 4: J / P ----
+    ['Saat menyiapkan tugas atau acara, kamu?', [
+      ['Membuat jadwal dan menyelesaikannya jauh sebelum tenggat.', 2, 'Kamu suka rencana yang jelas dan kepastian. Ini mengarah ke J (Judging): terstruktur dan terencana.'],
+      ['Membuat daftar dan mengerjakannya sedikit demi sedikit.', 1, 'Kamu teratur, tapi tetap santai dengan waktu. Ini sedikit mengarah ke J.'],
+      ['Mengerjakan sebagian, sisanya dikejar mendekati tenggat.', -1, 'Kamu tetap bergerak, tapi suka menunggu sampai ada dorongan. Ini sedikit mengarah ke P (Perceiving): fleksibel dan spontan.'],
+      ['Mengerjakan saat sudah terdorong, tanpa rencana tertulis.', -2, 'Kamu lebih suka mengalir mengikuti keadaan. Ini mengarah ke P.']]],
+    ['Kondisi kamar atau meja kerjamu biasanya?', [
+      ['Rapi dan tertata, setiap barang ada tempatnya.', 2, 'Kamu suka keteraturan. Ini mengarah ke J.'],
+      ['Cukup rapi, barang yang sering dipakai selalu di tempat yang sama.', 1, 'Kamu teratur pada hal-hal yang penting. Ini sedikit mengarah ke J.'],
+      ['Sedikit berantakan, tapi kamu tahu letak barangnya.', -1, 'Kamu punya sistemmu sendiri, walau tidak terlihat rapi. Ini sedikit mengarah ke P.'],
+      ['Berantakan, dan itu nyaman bagimu.', -2, 'Kamu lebih nyaman dalam suasana yang bebas. Ini mengarah ke P.']]],
+    ['Saat rencana tiba-tiba berubah, kamu?', [
+      ['Kesal, karena rencana sudah disusun rapi.', 2, 'Perubahan mendadak mengganggu ritme kerjamu. Ini mengarah ke J.'],
+      ['Sedikit terganggu, lalu menyusun ulang rencana.', 1, 'Kamu bisa menyesuaikan diri, tapi perlu waktu. Ini sedikit mengarah ke J.'],
+      ['Cukup santai, lalu mencari opsi lain.', -1, 'Perubahan tidak terlalu mengganggumu. Ini sedikit mengarah ke P.'],
+      ['Malah senang, ada hal baru yang bisa dicoba.', -2, 'Kamu menikmati kejutan dan kemungkinan baru. Ini mengarah ke P.']]],
+    ['Saat liburan, kamu lebih suka?', [
+      ['Sudah punya jadwal kegiatan yang lengkap.', 2, 'Kamu ingin semuanya sudah siap sebelum berangkat. Ini mengarah ke J.'],
+      ['Punya daftar tempat, tapi tetap fleksibel.', 1, 'Kamu siap, tapi masih membuka ruang untuk berubah. Ini sedikit mengarah ke J.'],
+      ['Tahu tujuan utama, sisanya dicari di sana.', -1, 'Kamu lebih suka menemukan sendiri di perjalanan. Ini sedikit mengarah ke P.'],
+      ['Berjalan tanpa rencana, mengikuti suasana.', -2, 'Kamu menikmati hidup yang tidak terjadwal. Ini mengarah ke P.']]],
+    ['Tenggat tugas biasanya kamu selesaikan?', [
+      ['Jauh sebelum tenggat, agar bisa tenang.', 2, 'Kamu tidak suka mengejar waktu. Ini mengarah ke J.'],
+      ['Beberapa hari sebelumnya.', 1, 'Kamu memberi jarak aman sebelum tenggat. Ini sedikit mengarah ke J.'],
+      ['Beberapa jam sebelumnya.', -1, 'Kamu bekerja baik dengan sedikit tekanan waktu. Ini sedikit mengarah ke P.'],
+      ['Saat sudah sangat mendesak.', -2, 'Tekanan waktu justru membuatmu fokus. Ini mengarah ke P.']]],
+    ['Saat mengambil keputusan, kamu lebih suka?', [
+      ['Memutuskan cepat agar bisa segera bergerak.', 2, 'Kamu suka menutup pembahasan dan lanjut bertindak. Ini mengarah ke J.'],
+      ['Memutuskan setelah informasi cukup.', 1, 'Kamu ingin dasar yang jelas sebelum memilih. Ini sedikit mengarah ke J.'],
+      ['Menunda sedikit untuk membuka banyak kemungkinan.', -1, 'Kamu suka melihat semua pilihan dulu. Ini sedikit mengarah ke P.'],
+      ['Menjaga pilihan tetap terbuka sebanyak mungkin.', -2, 'Kamu enggan mengunci diri sebelum waktunya. Ini mengarah ke P.']]]
+  ];
+
+  // 16 tipe. Kekuatan dan tips ditulis singkat dan sederhana.
+  var TIPE = {
+    ISTJ: { juluk: 'Sang Pengurus', ringkas: 'Teliti, bertanggung jawab, dan bisa diandalkan. Kamu menepati janji dan menyelesaikan tugas dengan rapi.', kuat: ['Disiplin dan konsisten', 'Teliti pada detail', 'Setia pada komitmen'], tips: 'Beri ruang untuk ide-ide baru. Tidak semua cara lama harus dipertahankan.' },
+    ISFJ: { juluk: 'Sang Pelindung', ringkas: 'Hangat, setia, dan peka pada kebutuhan orang lain. Kamu sering jadi orang yang diandalkan di keluarga atau tim.', kuat: ['Perhatian pada orang lain', 'Sabar dan setia', 'Teliti dalam membantu'], tips: 'Jangan lupa menjaga dirimu sendiri. Belajar berkata tidak itu juga penting.' },
+    INFJ: { juluk: 'Sang Penasihat', ringkas: 'Tenang, peka, dan punya prinsip kuat. Kamu sering melihat gambaran besar dan makna di balik sesuatu.', kuat: ['Peka pada perasaan orang', 'Punya visi jangka panjang', 'Teguh pada nilai'], tips: 'Bagikan idemu lebih awal. Pendapat orang lain bisa membantu idemu berkembang.' },
+    INTJ: { juluk: 'Sang Arsitek', ringkas: 'Strategis, mandiri, dan berpikir jauh ke depan. Kamu suka merancang sistem yang rapi dan efektif.', kuat: ['Berpikir strategis', 'Mandiri dan tegas', 'Fokus pada tujuan'], tips: 'Perhatikan perasaan orang saat menyampaikan ide. Tidak semua orang menyukai langsung ke inti.' },
+    ISTP: { juluk: 'Sang Pengrajin', ringkas: 'Praktis, tenang dalam situasi genting, dan cepat memahami cara kerja sesuatu.', kuat: ['Tenang saat darurat', 'Cepat belajar dengan praktik', 'Mandiri dalam bekerja'], tips: 'Sampaikan rencanamu ke orang lain, supaya tim tidak bingung.' },
+    ISFP: { juluk: 'Sang Seniman', ringkas: 'Lembut, ekspresif, dan menikmati saat ini. Kamu punya selera dan kepekaan yang kuat.', kuat: ['Peka pada keindahan', 'Ramah dan tidak menghakimi', 'Fleksibel'], tips: 'Buat rencana sederhana untuk hal penting, agar tidak tertunda terus.' },
+    INFP: { juluk: 'Sang Mediator', ringkas: 'Idealis, empatik, dan kuat pada nilai. Kamu ingin hidupmu selaras dengan apa yang kamu yakini.', kuat: ['Empati yang dalam', 'Kreatif dan penuh makna', 'Setia pada prinsip'], tips: 'Ambil keputusan praktis tepat waktu. Ideal yang sempurna sering membuat langkah tertunda.' },
+    INTP: { juluk: 'Sang Ilmuwan', ringkas: 'Analitis, penasaran, dan suka memahami konsep. Kamu senang mencari penjelasan yang logis.', kuat: ['Analisis yang tajam', 'Rasa ingin tahu besar', 'Terbuka pada logika'], tips: 'Selesaikan satu proyek sampai tuntas, tidak hanya memikirkannya.' },
+    ESTP: { juluk: 'Sang Pengusaha', ringkas: 'Energik, cepat beradaptasi, dan berani mengambil peluang. Kamu suka bertindak dan melihat hasil langsung.', kuat: ['Cepat mengambil keputusan', 'Adaptif', 'Berani dan praktis'], tips: 'Cek detail sebelum bertindak cepat. Keberanian akan lebih kuat dengan persiapan kecil.' },
+    ESFP: { juluk: 'Sang Penghibur', ringkas: 'Ramah, ceria, dan mudah membuat orang lain nyaman. Kamu suka suasana hidup dan kebersamaan.', kuat: ['Mudah bergaul', 'Antusias', 'Hangat pada orang lain'], tips: 'Buat daftar sederhana untuk hal yang wajib diselesaikan, lalu kerjakan satu per satu.' },
+    ENFP: { juluk: 'Sang Juru Kampanye', ringkas: 'Antusias, kreatif, dan mudah menginspirasi orang lain. Kamu melihat banyak kemungkinan sekaligus.', kuat: ['Kreatif dan antusias', 'Pandai membangun hubungan', 'Terbuka pada ide baru'], tips: 'Pilih satu ide terbaik lalu selesaikan. Ide baru yang terus datang bisa membuat fokus terpecah.' },
+    ENTP: { juluk: 'Sang Pendebat', ringkas: 'Cerdas, cepat berpikir, dan suka tantangan. Kamu senang menguji ide dari berbagai sisi.', kuat: ['Cepat dan cerdas', 'Pandai berdebat secara sehat', 'Inovatif'], tips: 'Tuntaskan satu ide sebelum berpindah ke ide lain.' },
+    ESTJ: { juluk: 'Sang Eksekutif', ringkas: 'Tegas, terorganisir, dan pemimpin yang praktis. Kamu suka aturan yang jelas dan hasil yang terukur.', kuat: ['Terorganisir', 'Tegas dan jelas', 'Bertanggung jawab'], tips: 'Dengarkan pendapat yang berbeda. Kadang ide dari orang lain lebih baik.' },
+    ESFJ: { juluk: 'Sang Konsul', ringkas: 'Hangat, peduli, dan suka membantu. Kamu menjaga keharmonisan di lingkungan sekitar.', kuat: ['Peduli pada orang lain', 'Pandai bekerja sama', 'Teliti dalam kebutuhan orang'], tips: 'Jangan takut menolak permintaan yang berlebihan. Menjaga batas juga bentuk kepedulian.' },
+    ENFJ: { juluk: 'Sang Protagonis', ringkas: 'Karismatik, peduli, dan pandai memotivasi orang. Kamu sering menjadi penggerak kelompok.', kuat: ['Memotivasi orang lain', 'Peka pada kebutuhan tim', 'Komunikator yang baik'], tips: 'Jaga batasmu. Jangan menanggung semua beban sendirian.' },
+    ENTJ: { juluk: 'Sang Komandan', ringkas: 'Tegas, visioner, dan pemimpin alami. Kamu suka menetapkan arah dan mewujudkannya.', kuat: ['Visioner', 'Tegas dan efisien', 'Mampu memimpin'], tips: 'Beri ruang bagi orang lain untuk berbicara. Keputusan yang baik juga lahir dari masukan tim.' }
+  };
+
+  var KODE_CEPAT = 'LANGSUNG';
+  var SIMPAN = 'mbtiKepribadian.v1';
+  var NILAI_OPSI = [2, 1, -1, -2];   // dipakai untuk kode cepat saja
+
+  // ---------- util ----------
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function tampil(id, ya) { $(id).classList.toggle('sembunyi', !ya); }
+  function toast(t) { var el = $('toast'); el.textContent = t; el.classList.remove('sembunyi'); clearTimeout(toast._t); toast._t = setTimeout(function () { el.classList.add('sembunyi'); }, 2200); }
+  function simpanJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function ambilJSON(k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+  function dimensiSoal(n) { return Math.floor(n / 6); }
+
+  // ---------- keadaan ----------
+  var jawab = new Array(SOAL.length).fill(null), i = 0;
+
+  // Skor per dimensi: jumlah nilai 6 soal (-12 sampai 12). Positif = kutub kiri.
+  function hitung() {
+    var hasil = DIM.map(function (d, k) {
+      var total = 0;
+      for (var n = k * 6; n < k * 6 + 6; n++) total += SOAL[n][1][jawab[n]][1];
+      var kiri = total >= 0;
+      return {
+        total: total,
+        huruf: kiri ? d.kiri : d.kanan,
+        label: kiri ? d.labelKiri : d.labelKanan,
+        arti: kiri ? d.kiriArti : d.kananArti,
+        persen: Math.round(50 + Math.abs(total) / 12 * 50)
+      };
+    });
+    var kode = hasil.map(function (h) { return h.huruf; }).join('');
+    return { dimensi: hasil, kode: kode };
+  }
+
+  // ---------- layar soal ----------
+  function tampilSoal() {
+    var s = SOAL[i], d = DIM[dimensiSoal(i)];
+    $('infoSoal').textContent = 'Soal ' + (i + 1) + ' dari ' + SOAL.length;
+    $('infoDimensi').textContent = d.nama;
+    $('isiProgres').style.width = ((i + (jawab[i] == null ? 0 : 1)) / SOAL.length * 100) + '%';
+    $('teksSoal').textContent = s[0];
+    var box = $('opsi'); box.innerHTML = '';
+    s[1].forEach(function (opsi, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = String.fromCharCode(97 + k) + ') ' + opsi[0];
+      if (jawab[i] === k) b.className = 'pilih';
+      b.onclick = function () { jawab[i] = k; simpanJSON(SIMPAN, { jawab: jawab, i: i }); tampilSoal(); };
+      box.appendChild(b);
+    });
+    $('btnPrev').disabled = i === 0;
+    $('btnNext').disabled = jawab[i] == null;
+    $('btnNext').textContent = i === SOAL.length - 1 ? 'Lihat hasil' : 'Berikutnya →';
+  }
+
+  function mulai(lanjut) {
+    if (!lanjut) { jawab = new Array(SOAL.length).fill(null); i = 0; }
+    tampil('mulai', false); tampil('hasil', false); tampil('soal', true);
+    tampilSoal();
+    window.scrollTo(0, 0);
+  }
+
+  $('btnMulai').onclick = function () { mulai(false); };
+  $('btnPrev').onclick = function () { if (i > 0) { i--; simpanJSON(SIMPAN, { jawab: jawab, i: i }); tampilSoal(); window.scrollTo(0, 0); } };
+  $('btnNext').onclick = function () {
+    if (jawab[i] == null) return;
+    if (i < SOAL.length - 1) { i++; simpanJSON(SIMPAN, { jawab: jawab, i: i }); tampilSoal(); window.scrollTo(0, 0); }
+    else tampilHasil();
+  };
+
+  // kode cepat: isi jawaban acak lalu langsung ke hasil (untuk melihat tampilan hasil)
+  $('btnKode').onclick = function () {
+    if ($('kodeCepat').value.trim().toUpperCase() !== KODE_CEPAT) return toast('Kode tidak dikenal.');
+    jawab = SOAL.map(function () { return Math.floor(Math.random() * 4); });
+    i = SOAL.length - 1;
+    simpanJSON(SIMPAN, { jawab: jawab, i: i });
+    tampilHasil();
+  };
+
+  // ---------- layar hasil ----------
+  function tampilHasil() {
+    var hs = hitung();
+    var tipe = TIPE[hs.kode];
+    simpanJSON(SIMPAN + '.hasil', { kode: hs.kode, waktu: Date.now() });
+    tampil('soal', false); tampil('hasil', true);
+
+    $('tipeKode').textContent = hs.kode;
+    $('tipeJuluk').textContent = tipe.juluk;
+    $('tipeRingkas').textContent = tipe.ringkas;
+
+    $('daftarDimensi').innerHTML = hs.dimensi.map(function (h, k) {
+      return '<div class="dimensi"><div class="judul"><b>' + esc(DIM[k].nama) + '</b><span>' +
+        '<b>' + h.huruf + '</b> · ' + esc(h.label) + ' ' + h.persen + '%</span></div>' +
+        '<p class="mut" style="margin:4px 0 0">Kamu condong ke ' + esc(h.arti) + '.</p>' +
+        '<div class="bar"><i style="width:' + h.persen + '%"></i></div></div>';
+    }).join('');
+
+    $('kuat').innerHTML = '<ul class="tips">' + tipe.kuat.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+    $('tips').innerHTML = '<p style="margin:0">' + esc(tipe.tips) + '</p>';
+
+    var html = '';
+    DIM.forEach(function (d, k) {
+      html += '<div class="grup">' + esc(d.nama) + ' (' + d.kiri + ' / ' + d.kanan + ')</div>';
+      for (var n = k * 6; n < k * 6 + 6; n++) {
+        var pilih = SOAL[n][1][jawab[n]];
+        var arah = pilih[1] > 0 ? d.kiri + ' (' + d.labelKiri + ')' : d.kanan + ' (' + d.labelKanan + ')';
+        html += '<div class="analisa"><b>Soal ' + (n + 1) + '</b><span class="lencana">mengarah ke ' + esc(arah) + '</span>' +
+          '<p class="mut" style="margin:6px 0 0">' + esc(SOAL[n][0]) + '</p>' +
+          '<p class="pilihan">Kamu memilih: <b>' + String.fromCharCode(97 + jawab[n]) + ')</b> ' + esc(pilih[0]) + '</p>' +
+          '<div class="catatan">' + esc(pilih[2]) + '</div></div>';
+      }
+    });
+    $('analisa').innerHTML = html;
+    window.scrollTo(0, 0);
+  }
+
+  $('btnUlang').onclick = function () { if (confirm('Mulai tes dari awal? Jawaban sebelumnya akan dihapus.')) { localStorage.removeItem(SIMPAN); mulai(false); } };
+  $('btnSalin').onclick = function () {
+    var hs = hitung();
+    var teks = 'Tes Kepribadian MBTI saya: ' + hs.kode + ' (' + TIPE[hs.kode].juluk + ')\n' +
+      hs.dimensi.map(function (h, k) { return DIM[k].nama + ': ' + h.huruf + ' ' + h.persen + '%'; }).join('\n');
+    if (navigator.clipboard) navigator.clipboard.writeText(teks).then(function () { toast('Hasil disalin.'); }, function () { toast('Gagal menyalin.'); });
+    else toast('Browser tidak mendukung salin.');
+  };
+
+  // ---------- mulai ----------
+  var tersimpan = ambilJSON(SIMPAN);
+  if (tersimpan && tersimpan.jawab) {
+    jawab = tersimpan.jawab; i = Math.min(tersimpan.i || 0, SOAL.length - 1);
+    if (jawab.every(function (x) { return x != null; }) && ambilJSON(SIMPAN + '.hasil')) { tampilHasil(); }
+    else if (jawab.some(function (x) { return x != null; })) { mulai(true); }
+  }
+
+  // ---------- banner berganti (carousel) ----------
+  // Pemetaan sudah dicek dengan isi gambar: banner game ke halaman game itu, banner portal ke portal.
+  var GH = 'https://amajing-grace-2026.github.io/';
+  var PORTAL = GH + '5bip-xdq3-ghj1/';
+  var SLIDES = [
+    { gambar: 'ads/a.jpg', url: GH + 'Gamebalap/', nama: 'Neon Rush' },
+    { gambar: 'ads/b.jpg', url: PORTAL, nama: 'Amajing Portal' },
+    { gambar: 'ads/c.jpg', url: GH + 'ti35-1ipi-t3en/', nama: 'Toko Komputer' },
+    { gambar: 'ads/d.jpg', url: GH + 'wm9d-83sq-y1cx/', nama: 'Amajing Defender' },
+    { gambar: 'ads/e.jpg', url: GH + '5gcx-64k1-i1w1/', nama: 'Ojek Hujan' },
+    { gambar: 'ads/f.jpg', url: GH + 'dunia-awal/', nama: 'Dunia Awal' },
+    { gambar: 'ads/g.jpg', url: GH + 'ul8v-ddod-vdh3/', nama: 'Warung Kopi Naik Kelas' },
+    { gambar: 'ads/h.jpg', url: PORTAL, nama: 'Amajing Portal' },
+    { gambar: 'ads/i.jpg', url: PORTAL, nama: 'Amajing Portal' },
+    { gambar: 'ads/j.jpg', url: PORTAL, nama: 'Amajing Portal' },
+    { gambar: 'ads/k.jpg', url: PORTAL, nama: 'Amajing Portal (semua game)' }
+  ];
+  var JEDA_MS = 3000;
+  function buatCarousel(el) {
+    var track = document.createElement('div'); track.className = 'track';
+    var dots = document.createElement('div'); dots.className = 'dots';
+    SLIDES.forEach(function (s) {
+      var a = document.createElement('a');
+      a.className = 'slide'; a.href = s.url; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', s.nama);
+      var img = document.createElement('img'); img.src = s.gambar; img.alt = s.nama;
+      a.appendChild(img); track.appendChild(a);
+    });
+    SLIDES.forEach(function (s, k) {
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Banner ' + (k + 1) + ': ' + s.nama);
+      b.onclick = function () { pindah(k, false); jeda(); };
+      dots.appendChild(b);
+    });
+    el.appendChild(track); el.appendChild(dots);
+    var idx = 0, timer = null;
+    function lebar() { return track.clientWidth || 1; }
+    function tandai() { Array.prototype.forEach.call(dots.children, function (b, j) { b.classList.toggle('on', j === idx); }); }
+    function pindah(k, instan) {
+      idx = k;
+      track.scrollTo({ left: k * lebar(), behavior: instan ? 'auto' : 'smooth' });
+      tandai();
+    }
+    function nyalakan() {
+      timer = setInterval(function () {
+        var next = (idx + 1) % SLIDES.length;
+        pindah(next, next === 0);
+      }, JEDA_MS);
+    }
+    function jeda() { clearInterval(timer); nyalakan(); }
+    track.addEventListener('scroll', function () {
+      var k = Math.round(track.scrollLeft / lebar());
+      if (k !== idx && k >= 0 && k < SLIDES.length) { idx = k; tandai(); }
+    }, { passive: true });
+    track.addEventListener('pointerdown', jeda, { passive: true });
+    tandai(); nyalakan();
+  }
+  buatCarousel($('kar1'));
+  buatCarousel($('kar2'));
+
+  // ---------- bagikan ----------
+  var URL_SITUS = (location.protocol === 'http:' || location.protocol === 'https:') ? location.href.split('#')[0] : PORTAL;
+  var TEKS_SHARE = 'Coba Tes Kepribadian MBTI: 24 soal, 4 dimensi, dan ada penjelasan untuk setiap jawaban. Coba juga yuk!';
+  function bagikan() {
+    if (navigator.share) {
+      navigator.share({ title: 'Tes Kepribadian MBTI', text: TEKS_SHARE, url: URL_SITUS }).catch(function () {});
+    } else {
+      salinLink();
+    }
+  }
+  function salinLink() {
+    var teks = TEKS_SHARE + ' ' + URL_SITUS;
+    if (navigator.clipboard) navigator.clipboard.writeText(teks).then(function () { toast('Link dan teks disalin.'); }, function () { toast('Gagal menyalin.'); });
+    else toast('Browser tidak mendukung salin.');
+  }
+  $('btnShare').onclick = bagikan;
+  $('btnSalinLink').onclick = salinLink;
+  $('btnWa').href = 'https://wa.me/?text=' + encodeURIComponent(TEKS_SHARE + ' ' + URL_SITUS);
+})();
+</script>
+</body>
+</html>
